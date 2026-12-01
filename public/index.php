@@ -40,6 +40,11 @@ switch ($path) {
         (new AuthController())->login();
         break;
 
+    case '/register':
+    case '/register.php':
+        (new AuthController())->register();
+        break;
+
     case '/logout':
     case '/logout.php':
         (new AuthController())->logout();

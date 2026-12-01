@@ -149,7 +149,56 @@ body.page-login {
 .page-login h1 {
     color: var(--accent);
     font-size: 1.5em;
-    margin: 0 0 20px;
+    margin: 0 0 18px;
+}
+.page-login .auth-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    background: #14101c;
+    padding: 5px;
+    border-radius: 8px;
+    border: 1px solid #3a2e52;
+    margin-bottom: 16px;
+}
+.page-login .auth-tab {
+    display: block;
+    padding: 8px 10px;
+    border-radius: 6px;
+    text-decoration: none;
+    color: #bfb5d6;
+    font-size: 0.9em;
+    font-weight: bold;
+    transition: all 0.18s ease;
+}
+.page-login .auth-tab:hover {
+    color: #ece6f5;
+    background: rgba(201, 168, 76, 0.12);
+}
+.page-login .auth-tab.active {
+    background: rgba(201, 168, 76, 0.22);
+    color: var(--accent);
+    border: 1px solid rgba(201, 168, 76, 0.55);
+}
+.page-login .auth-lead {
+    font-size: 0.85em;
+    opacity: 0.82;
+    margin: 0 0 18px;
+}
+.page-login .auth-switch {
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid #3a2e52;
+    font-size: 0.85em;
+    color: #ccc4de;
+}
+.page-login .auth-switch a {
+    color: var(--accent);
+    font-weight: bold;
+    text-decoration: none;
+}
+.page-login .auth-switch a:hover {
+    text-decoration: underline;
 }
 .page-login .form-group {
     margin-bottom: 15px;

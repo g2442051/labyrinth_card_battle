@@ -100,7 +100,8 @@ flowchart LR
 ```mermaid
 flowchart TD
     Root["/（エントリポイント）"]
-    Login["/login（ログイン・自動新規登録画面）"]
+    Login["/login（ログイン画面）"]
+    Register["/register（新規アカウント登録画面）"]
     Mypage["/mypage（冒険者の拠点：強化・階層選択・データ管理）"]
     Ranking["/ranking（英雄の殿堂：上位20件ランキング）"]
     Battle["/battle（戦闘画面・ターン詳細チャット）"]
@@ -109,7 +110,9 @@ flowchart TD
 
     Root -->|"未ログイン"| Login
     Root -->|"ログイン済"| Mypage
-    Login -->|"認証成功 / 新規自動登録"| Mypage
+    Login <-->|"タブ / リンク切替"| Register
+    Login -->|"認証成功"| Mypage
+    Register -->|"アカウント作成・ログイン"| Mypage
     Mypage -->|"英雄の殿堂"| Ranking
     Ranking -->|"拠点へ戻る"| Mypage
     Mypage -->|"フロア選択して出撃"| Battle
@@ -140,7 +143,7 @@ flowchart TD
 │   ├── Config/
 │   │   └── Database.php           # PostgreSQL 遅延PDO接続・初回スキーマ自動構築
 │   ├── Controllers/               # 【Controller】リクエスト制御・PRG/Ajax応答
-│   │   ├── AuthController.php     # ログイン・自動新規登録・ログアウト
+│   │   ├── AuthController.php     # ログイン・新規アカウント登録・ログアウト
 │   │   ├── MypageController.php   # 拠点表示・強化・リセット・フロア選択・退会
 │   │   ├── BattleController.php   # 戦闘進行・カードプレイ・パス・撤退・勝敗結果
 │   │   └── RankingController.php  # ランキング表示
@@ -159,6 +162,7 @@ flowchart TD
 │   ├── layouts/main.php           # 共通HTML骨格・CSS/JS読み込み
 │   ├── partials/rule_modal.php    # 拠点・戦闘共通のルール確認モーダル
 │   ├── auth/login.php             # ログイン画面テンプレート
+│   ├── auth/register.php          # 新規アカウント登録画面テンプレート
 │   ├── mypage/index.php           # 拠点画面テンプレート
 │   ├── battle/play.php            # 戦闘画面テンプレート
 │   ├── battle/result.php          # 勝利リザルト画面テンプレート
