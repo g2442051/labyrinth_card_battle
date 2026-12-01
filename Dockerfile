@@ -45,6 +45,7 @@ WORKDIR /var/www/html
 
 COPY public/ /var/www/html/public/
 COPY src/ /var/www/html/src/
+COPY views/ /var/www/html/views/
 COPY sql/ /var/www/html/sql/
 
 RUN chmod -R a+rX /var/www/html
