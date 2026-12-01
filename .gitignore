@@ -1,0 +1,21 @@
+# 環境変数・ローカル機密設定
+.env
+.env.*
+!.env.example
+config.php
+
+# OS生成ファイル
+.DS_Store
+Thumbs.db
+ehthumbs.db
+[Dd]esktop.ini
+
+# エディタ・IDE設定
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ログ・一時ファイル
+*.log
+tmp/

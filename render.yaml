@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: labyrinth-card-battle
+    runtime: docker
+    plan: free
+    healthCheckPath: /healthz.php
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: APP_DEBUG
+        value: "false"
